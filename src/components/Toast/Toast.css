@@ -1,0 +1,223 @@
+.toast {
+  position: fixed;
+  z-index: 1000;
+  max-width: 400px;
+  min-width: 300px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  border-left: 4px solid;
+  animation: toastSlideIn 0.3s ease-out;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.toast--closing {
+  animation: toastSlideOut 0.3s ease-in forwards;
+}
+
+/* Позиціонування */
+.toast--top-right {
+  top: 20px;
+  right: 20px;
+}
+
+.toast--top-left {
+  top: 20px;
+  left: 20px;
+}
+
+.toast--bottom-right {
+  bottom: 20px;
+  right: 20px;
+}
+
+.toast--bottom-left {
+  bottom: 20px;
+  left: 20px;
+}
+
+.toast--top-center {
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.toast--bottom-center {
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Типи повідомлень */
+.toast--success {
+  border-left-color: #28a745;
+}
+
+.toast--success .toast__icon {
+  color: #28a745;
+}
+
+.toast--error {
+  border-left-color: #dc3545;
+}
+
+.toast--error .toast__icon {
+  color: #dc3545;
+}
+
+.toast--warning {
+  border-left-color: #ffc107;
+}
+
+.toast--warning .toast__icon {
+  color: #ffc107;
+}
+
+.toast--info {
+  border-left-color: #17a2b8;
+}
+
+.toast--info .toast__icon {
+  color: #17a2b8;
+}
+
+.toast__content {
+  display: flex;
+  align-items: flex-start;
+  padding: 16px;
+  gap: 12px;
+}
+
+.toast__icon {
+  font-size: 20px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.toast__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.toast__title {
+  font-weight: 600;
+  font-size: 14px;
+  color: #333;
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+.toast__message {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.toast__close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  font-size: 16px;
+  color: #999;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toast__close:hover {
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+.toast__close:active {
+  background-color: #e9ecef;
+}
+
+/* Анімації */
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes toastSlideOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+
+/* Спеціальні анімації для різних позицій */
+.toast--top-right.toast--closing,
+.toast--bottom-right.toast--closing {
+  animation: toastSlideOut 0.3s ease-in forwards;
+}
+
+.toast--top-left.toast--closing,
+.toast--bottom-left.toast--closing {
+  animation: toastSlideOutLeft 0.3s ease-in forwards;
+}
+
+.toast--top-center.toast--closing,
+.toast--bottom-center.toast--closing {
+  animation: toastSlideOutUp 0.3s ease-in forwards;
+}
+
+@keyframes toastSlideOutLeft {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes toastSlideOutUp {
+  from {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-20px);
+  }
+}
+
+/* Адаптивність */
+@media (max-width: 480px) {
+  .toast {
+    max-width: calc(100vw - 40px);
+    min-width: 280px;
+  }
+
+  .toast--top-center,
+  .toast--bottom-center {
+    left: 20px;
+    right: 20px;
+    transform: none;
+  }
+
+  .toast--top-center.toast--closing,
+  .toast--bottom-center.toast--closing {
+    animation: toastSlideOutUp 0.3s ease-in forwards;
+  }
+}

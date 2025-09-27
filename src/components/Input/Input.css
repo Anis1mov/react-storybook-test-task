@@ -1,0 +1,88 @@
+.input-container {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+}
+
+.input-field {
+  width: 100%;
+  padding: 12px 16px;
+  padding-right: 60px; /* Місце для кнопок */
+  border: 1px solid #e1e5e9;
+  border-radius: 8px;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #333;
+  background-color: #fff;
+  transition: all 0.2s ease-in-out;
+  box-sizing: border-box;
+}
+
+.input-field:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.1);
+}
+
+.input-field:disabled {
+  background-color: #f8f9fa;
+  color: #6c757d;
+  cursor: not-allowed;
+}
+
+.input-field::placeholder {
+  color: #6c757d;
+}
+
+.input-clear-button,
+.input-password-toggle {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  font-size: 16px;
+  color: #6c757d;
+  transition: all 0.2s ease-in-out;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.input-clear-button:hover,
+.input-password-toggle:hover {
+  background-color: #f8f9fa;
+  color: #333;
+}
+
+.input-clear-button:active,
+.input-password-toggle:active {
+  background-color: #e9ecef;
+}
+
+.input-password-toggle {
+  right: 44px; /* Розміщуємо ліворуч від кнопки очищення */
+}
+
+/* Коли є тільки кнопка пароля */
+.input-container:not(:has(.input-clear-button)) .input-password-toggle {
+  right: 12px;
+}
+
+/* Коли є тільки кнопка очищення */
+.input-container:not(:has(.input-password-toggle)) .input-clear-button {
+  right: 12px;
+}
+
+/* Адаптивність */
+@media (max-width: 480px) {
+  .input-field {
+    font-size: 16px; /* Запобігаємо зуму на iOS */
+  }
+}
